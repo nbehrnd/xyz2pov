@@ -1,3 +1,5 @@
+![Python Version from PEP 621 TOML](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fnbehrnd%2Fxyz2pov%2Fmain%2Fpyproject.toml)
+
 # xyz2pov
 
 This implementation in Python and `numpy` converts a structure described by an

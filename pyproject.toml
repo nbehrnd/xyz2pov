@@ -10,7 +10,7 @@ readme = "README.md"
 keywords = [ "pov-ray", "povray", "visualization", "xyz-files" ]
 license = "MIT"
 license-files = [ "LICENSE" ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 # https://pypi.org/classifiers/
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -23,7 +23,6 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
