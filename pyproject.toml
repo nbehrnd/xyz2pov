@@ -4,7 +4,7 @@ requires = [ "setuptools==84.2.1" ]
 
 [project]
 name = "xyz2pov"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert .xyz coordinates to povray scenes"
 readme = "README.md"
 keywords = [ "pov-ray", "povray", "visualization", "xyz-files" ]
