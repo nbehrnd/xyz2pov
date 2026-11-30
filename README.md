@@ -13,12 +13,13 @@ with files `input.pov` and `input.ini`. Subsequently, either
 
 - run `povray ./input.pov` to write a single bitmap `input.png` (800 × 600 px),
   or
+
 - run `povray ./input.ini` to generate a sequence of 36 frames (640 × 420 px) to
   rotate the structure around POV-Ray's x-axis. This can be used to generate an
   animated gif (for instance on [ezgif](https://ezgif.com/)) as shown below for
   a cyclic form of glucose.
 
-![Example for glucose](glucose.gif)
+  ![Example for glucose](glucose.gif)
 
 All atoms starting from atomic number 1 (hydrogen, H) up to 96 (curium, Cm) are
 supported by a color scheme close to the one used by Jmol. If the interatomic
@@ -52,20 +53,20 @@ script and its documentation.
 
 ## installation
 
-Download the .zip archive, decompress it into a virtual Python
-environment. After its activation, run
+The recommended installation provides the executable `xyz2pov` across
+the local computer. Thus, e.g., after unzipping the archive from
+GitHub (about 1.6 MB), cd into root of the folder and run either of
 
 ```shell
-pip install .
+pipx install .
+uv tool install .
 ```
 
-to obtain `xyz2pov` as executable to the CLI.
+For normal use following `pip install .`, a pristine virtual
+environment (Python 3.14.10, pip 26.3) as provided by Linux Debian
+14/forky (current branch _testing_), account about 80 MB. For
+development e.g., after `pip install .[dev]` reserve about 126 MB for
+development (`pip install .[dev]`) plus pre-commit hooks.
 
-## future compatibility with `numpy2`
-
-For February 1st, 2024, `numpy2` was scheduled to be published as replacement
-for `numpy` (see for instance
-[here](https://pythonspeed.com/articles/numpy-2/)).
-File `pyproject.toml` imposes a constraint on numy (>=1.24,\<2.0) which
-currently resolves to `numpy` 1.26.4. Future versions of `xyz2pov` might
-opt-in for the newer version of `numpy`.
+Starting with version 0.1.1, `xyz2pov` leaves numpy in favor of numpy2
+(numpy 2.5.5).
