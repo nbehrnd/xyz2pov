@@ -10,7 +10,7 @@ readme = "README.md"
 keywords = [ "pov-ray", "povray", "visualization", "xyz-files" ]
 license = "MIT"
 license-files = [ "LICENSE" ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 # https://pypi.org/classifiers/
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -23,7 +23,6 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -36,13 +35,12 @@ classifiers = [
 dependencies = [
   "numpy==2.5.5",
 ]
+[[project.maintainers]]
+name = "Norwid Behrnd"
+email = "nbehrnd@yahoo.com"
 [[project.authors]]
 name = "Moritz Schäfer"
 email = "moritz.schaefer@protonmail.com"
-
-[[project.authors]]
-name = "Norwid Behrnd"
-email = "nbehrnd@yahoo.com"
 [project.optional-dependencies]
 dev = [
   "build==1.6.1",
@@ -73,10 +71,11 @@ quote-style = "double"
 skip-magic-trailing-comma = false
 [tool.ruff.lint]
 select = [
-  "B", # flake8-bugbear
-  "E", # pycodestyle, errors
-  "F", # pyflakes
-  "I", # isort
+  "B",  # flake8-bugbear
+  "E",  # pycodestyle, errors
+  "F",  # pyflakes
+  "I",  # isort
+  "UP", # pyupgrade
 ]
 ignore = [
   "E501", # a line too long
@@ -84,10 +83,12 @@ ignore = [
 
 [tool.repo-review]
 ignore = [
-  "PY004",  # presence of a dedicated docs/ directory
   "PC140",  # pre-commit type checker (it is checked elsewhere)
   "RF002",  # additional Ruff target-version
   "SEC001", # a zizmore check on GHA
+  "PC901",  # custom pre-commit CI update message
+  "PC902",  # custom pre-commit CI autofix message
+  "PC903",  # specified pre-commit CI schedule
 ]
 
 [tool.codespell]
