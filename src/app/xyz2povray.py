@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 """Python script converts .xyz geometry file into a Pov-Ray .pov file."""
 
 import argparse
+
 import numpy as np
 import numpy.linalg as npl
 
@@ -194,15 +194,13 @@ class Atom:
 
     def to_pov(self):
         """assemble atom coordinates and RGB for the .pov file"""
-        return "Atom(<{:6.3f},{:6.3f},{:6.3f}>, <{:4.3f}, {:4.3f}, {:4.3f}>, {:4.2f})\n".format(
-            self.position[0], self.position[1], self.position[2], self.rgb[0],
-            self.rgb[1], self.rgb[2], self.rad)
+        return f"Atom(<{self.position[0]:6.3f},{self.position[1]:6.3f},{self.position[2]:6.3f}>, <{self.rgb[0]:4.3f}, {self.rgb[1]:4.3f}, {self.rgb[2]:4.3f}>, {self.rad:4.2f})\n"
 
     def translate(self, vector):
         self.position -= vector
 
 
-class Bond():
+class Bond:
     """define appearance of bonds as struts between atom_a and atom_b"""
 
     def __init__(self, atom_a, atom_b):
@@ -214,24 +212,16 @@ class Bond():
         halfway_point = (self.atom_a.position -
                          self.atom_b.position) / 2 + self.atom_b.position
 
-        atom_a_cylinder = "Bond(<{:6.3f},{:6.3f},{:6.3f}>, <{:6.3f},{:6.3f},{:6.3f}>, <{:4.3f},{:4.3f},{:4.3f}>, 0.25)\n".format(
-            self.atom_a.position[0], self.atom_a.position[1],
-            self.atom_a.position[2], halfway_point[0], halfway_point[1],
-            halfway_point[2], self.atom_a.rgb[0], self.atom_a.rgb[1],
-            self.atom_a.rgb[2])
+        atom_a_cylinder = f"Bond(<{self.atom_a.position[0]:6.3f},{self.atom_a.position[1]:6.3f},{self.atom_a.position[2]:6.3f}>, <{halfway_point[0]:6.3f},{halfway_point[1]:6.3f},{halfway_point[2]:6.3f}>, <{self.atom_a.rgb[0]:4.3f},{self.atom_a.rgb[1]:4.3f},{self.atom_a.rgb[2]:4.3f}>, 0.25)\n"
 
-        atom_b_cylinder = "Bond(<{:6.3f},{:6.3f},{:6.3f}>, <{:6.3f},{:6.3f},{:6.3f}>, <{:4.3f},{:4.3f},{:4.3f}>, 0.25)\n".format(
-            self.atom_b.position[0], self.atom_b.position[1],
-            self.atom_b.position[2], halfway_point[0], halfway_point[1],
-            halfway_point[2], self.atom_b.rgb[0], self.atom_b.rgb[1],
-            self.atom_b.rgb[2])
+        atom_b_cylinder = f"Bond(<{self.atom_b.position[0]:6.3f},{self.atom_b.position[1]:6.3f},{self.atom_b.position[2]:6.3f}>, <{halfway_point[0]:6.3f},{halfway_point[1]:6.3f},{halfway_point[2]:6.3f}>, <{self.atom_b.rgb[0]:4.3f},{self.atom_b.rgb[1]:4.3f},{self.atom_b.rgb[2]:4.3f}>, 0.25)\n"
         return atom_a_cylinder + atom_b_cylinder
 
 
 def get_structure(data):
     """access atomic coordinates"""
     atoms = np.array([])
-    with open(data, mode="r", encoding="utf8") as xyz:
+    with open(data, encoding="utf8") as xyz:
         for i, line in enumerate(xyz):
             line = line.split()
             if len(line) == 4:  # and line[0] == 'C':       #no hydrogen
@@ -329,7 +319,7 @@ def plausible_bond(atom1, atom2, report_level=False):
             print("This distance is less than the sum of the covalent radii.")
         else:
             print("Warning: This distance is too large for a covalent bond.")
-        print("")
+        print()
 
     return check_value
 
@@ -389,13 +379,13 @@ def main():
 
     camera {
       orthographic
-      location <%r,%r,%r>
-      right 16/9 * %r
-      up %r
+      location <%.6f,%.6f,%.6f>
+      right 16/9 * %.6f
+      up %.6f
       look_at <0.0,0.0,0.0> }
 
     light_source {
-      <%r,%r,%r>
+      <%.6f,%.6f,%.6f>
       color rgb <1, 1, 1>
       fade_distance 71
       fade_power 0
@@ -403,7 +393,7 @@ def main():
       point_at <0,0,0>}
 
     light_source {
-      <%r,%r,%r>
+      <%.6f,%.6f,%.6f>
       color rgb <0.05,0.05,0.05>
       fade_distance 71
       fade_power 0
@@ -430,8 +420,7 @@ declare molecule = union {
 
         povfile.write(default_settings)
 
-        for atom in molecule:
-            povfile.write(atom.to_pov())
+        povfile.writelines(atom.to_pov() for atom in molecule)
 
         bond_list = [
         ]  # keeps track of the bond halfwaypoints just to avoid double counting
