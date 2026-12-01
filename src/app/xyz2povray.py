@@ -190,9 +190,7 @@ class Atom:
 
 
     def __repr__(self):
-        return "%r %r tag: %r pos: %r, %r, %r" % (
-            self.species, self.mass, self.tag, self.position[0],
-            self.position[1], self.position[2])
+        return f"({self.species} {self.mass} tag: {self.tag} pos: {self.position[0]}, {self.position[1]}, {self.position[2]})"
 
     def to_pov(self):
         """assemble atom coordinates and RGB for the .pov file"""
