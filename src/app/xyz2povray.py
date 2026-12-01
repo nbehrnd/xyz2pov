@@ -371,52 +371,51 @@ def main():
             l2_radial * np.cos(l2_polar)
         ])
 
-        default_settings = """
-    global_settings {ambient_light rgb <0.200, 0.200, 0.200>
-             max_trace_level 15}
+        default_settings = f"""
+    global_settings {{ambient_light rgb <0.200, 0.200, 0.200>
+             max_trace_level 15}}
 
-    background {color rgb <0.8,0.8,0.8>}
+    background {{color rgb <0.8,0.8,0.8>}}
 
-    camera {
+    camera {{
       orthographic
-      location <%.6f,%.6f,%.6f>
-      right 16/9 * %.6f
-      up %.6f
-      look_at <0.0,0.0,0.0> }
+      location <{normal[0]:.6f},{normal[1]:.6f},{normal[2]:.6f}>
+      right 16/9 * {visibility_scaling:.6f}
+      up {visibility_scaling:.6f}
+      look_at <0.0,0.0,0.0> }}
 
-    light_source {
-      <%.6f,%.6f,%.6f>
+    light_source {{
+      <{light1[0]:.6f},{light1[1]:.6f},{light1[2]:.6f}>
       color rgb <1, 1, 1>
       fade_distance 71
       fade_power 0
       parallel
-      point_at <0,0,0>}
+      point_at <0,0,0>}}
 
-    light_source {
-      <%.6f,%.6f,%.6f>
+    light_source {{
+      <{light2[0]:.6f},{light2[1]:.6f},{light2[2]:.6f}>
       color rgb <0.05,0.05,0.05>
       fade_distance 71
       fade_power 0
       parallel
-      point_at <0,0,0>}
+      point_at <0,0,0>}}
 
-    #default {finish {ambient .8 diffuse 1 specular 1 roughness .005 metallic 0.5}}
+    #default {{finish {{ambient .8 diffuse 1 specular 1 roughness .005 metallic 0.5}}}}
 
     #macro Atom(pos, col, rad)
-    sphere {
+    sphere {{
        pos, rad
-       pigment { color rgbt col}}
+       pigment {{ color rgbt col}}}}
     #end
 
     #macro Bond(beginAtom, atom_b, col, rad)
-    cylinder {
+    cylinder {{
        beginAtom, atom_b, rad
-       pigment { color rgbt col}}
+       pigment {{ color rgbt col}}}}
     #end
 
-declare molecule = union {
-""" % (normal[0], normal[1], normal[2], visibility_scaling, visibility_scaling,
-    light1[0], light1[1], light1[2], light2[0], light2[1], light2[2])
+declare molecule = union {{
+"""
 
         povfile.write(default_settings)
 
