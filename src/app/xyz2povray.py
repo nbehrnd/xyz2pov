@@ -162,8 +162,10 @@ class Atom:
 # fmt: on
 
 
-    def __init__(self, species, tag, position=[0, 0, 0], covalent_radius=0.0,
+    def __init__(self, species, tag, position=None, covalent_radius=0.0,
         sd_covalent_radius=0.0):
+        if position is None:
+            position = [0, 0, 0]
         self.species = species
         self.tag = tag
         self.position = np.array(position)
